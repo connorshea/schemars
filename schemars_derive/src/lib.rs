@@ -55,29 +55,29 @@ fn derive_json_schema(mut input: syn::DeriveInput, repr: bool) -> syn::Result<To
                 #type_def
 
                 #[automatically_derived]
-                impl #impl_generics schemars::JsonSchema for #type_name #ty_generics #where_clause {
+                impl #impl_generics oxc_oxc_schemars::JsonSchema for #type_name #ty_generics #where_clause {
                     fn is_referenceable() -> bool {
-                        <#ty as schemars::JsonSchema>::is_referenceable()
+                        <#ty as oxc_schemars::JsonSchema>::is_referenceable()
                     }
 
                     fn schema_name() -> std::string::String {
-                        <#ty as schemars::JsonSchema>::schema_name()
+                        <#ty as oxc_schemars::JsonSchema>::schema_name()
                     }
 
                     fn schema_id() -> std::borrow::Cow<'static, str> {
-                        <#ty as schemars::JsonSchema>::schema_id()
+                        <#ty as oxc_schemars::JsonSchema>::schema_id()
                     }
 
-                    fn json_schema(generator: &mut schemars::r#gen::SchemaGenerator) -> schemars::schema::Schema {
-                        <#ty as schemars::JsonSchema>::json_schema(generator)
+                    fn json_schema(generator: &mut oxc_schemars::r#gen::SchemaGenerator) -> oxc_schemars::schema::Schema {
+                        <#ty as oxc_schemars::JsonSchema>::json_schema(generator)
                     }
 
-                    fn _schemars_private_non_optional_json_schema(generator: &mut schemars::r#gen::SchemaGenerator) -> schemars::schema::Schema {
-                        <#ty as schemars::JsonSchema>::_schemars_private_non_optional_json_schema(generator)
+                    fn _schemars_private_non_optional_json_schema(generator: &mut oxc_schemars::r#gen::SchemaGenerator) -> oxc_schemars::schema::Schema {
+                        <#ty as oxc_schemars::JsonSchema>::_schemars_private_non_optional_json_schema(generator)
                     }
 
                     fn _schemars_private_is_option() -> bool {
-                        <#ty as schemars::JsonSchema>::_schemars_private_is_option()
+                        <#ty as oxc_schemars::JsonSchema>::_schemars_private_is_option()
                     }
                 };
             };
@@ -173,7 +173,7 @@ fn derive_json_schema(mut input: syn::DeriveInput, repr: bool) -> syn::Result<To
 
             #[automatically_derived]
             #[allow(unused_braces)]
-            impl #impl_generics schemars::JsonSchema for #type_name #ty_generics #where_clause {
+            impl #impl_generics oxc_schemars::JsonSchema for #type_name #ty_generics #where_clause {
                 fn schema_name() -> std::string::String {
                     #schema_name
                 }
@@ -182,7 +182,7 @@ fn derive_json_schema(mut input: syn::DeriveInput, repr: bool) -> syn::Result<To
                     #schema_id
                 }
 
-                fn json_schema(generator: &mut schemars::r#gen::SchemaGenerator) -> schemars::schema::Schema {
+                fn json_schema(generator: &mut oxc_schemars::r#gen::SchemaGenerator) -> oxc_schemars::schema::Schema {
                     #schema_expr
                 }
             };
@@ -199,7 +199,9 @@ fn add_trait_bounds(cont: &mut Container) {
         // TODO consider also adding trait bound to associated types when used as fields - I think Serde does this?
         for param in &mut cont.generics.params {
             if let syn::GenericParam::Type(ref mut type_param) = *param {
-                type_param.bounds.push(parse_quote!(schemars::JsonSchema));
+                type_param
+                    .bounds
+                    .push(parse_quote!(oxc_schemars::JsonSchema));
             }
         }
     }

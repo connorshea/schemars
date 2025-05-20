@@ -404,8 +404,8 @@ impl ValidationAttrs {
             .and_then(|inner| inner.apply_to_schema_expr())
             .map(|apply_expr| {
                 quote! {
-                    if schema_object.has_type(schemars::schema::InstanceType::Array) {
-                        if let Some(schemars::schema::SingleOrVec::Single(inner_schema)) = &mut schema_object.array().items {
+                    if schema_object.has_type(oxc_schemars::schema::InstanceType::Array) {
+                        if let Some(oxc_schemars::schema::SingleOrVec::Single(inner_schema)) = &mut schema_object.array().items {
                             let mut schema = &mut **inner_schema;
                             #apply_expr
                         }
@@ -426,7 +426,7 @@ impl ValidationAttrs {
             || inner_validation.is_some()
         {
             Some(quote! {
-                if let schemars::schema::Schema::Object(schema_object) = &mut schema {
+                if let oxc_schemars::schema::Schema::Object(schema_object) = &mut schema {
                     #array_validation
                     #number_validation
                     #object_validation
@@ -461,7 +461,7 @@ fn wrap_array_validation(v: Vec<TokenStream>) -> Option<TokenStream> {
         None
     } else {
         Some(quote! {
-            if schema_object.has_type(schemars::schema::InstanceType::Array) {
+            if schema_object.has_type(oxc_schemars::schema::InstanceType::Array) {
                 let validation = schema_object.array();
                 #(#v)*
             }
@@ -474,8 +474,8 @@ fn wrap_number_validation(v: Vec<TokenStream>) -> Option<TokenStream> {
         None
     } else {
         Some(quote! {
-            if schema_object.has_type(schemars::schema::InstanceType::Integer)
-                || schema_object.has_type(schemars::schema::InstanceType::Number) {
+            if schema_object.has_type(oxc_schemars::schema::InstanceType::Integer)
+                || schema_object.has_type(oxc_schemars::schema::InstanceType::Number) {
                 let validation = schema_object.number();
                 #(#v)*
             }
@@ -488,7 +488,7 @@ fn wrap_object_validation(v: Vec<TokenStream>) -> Option<TokenStream> {
         None
     } else {
         Some(quote! {
-            if schema_object.has_type(schemars::schema::InstanceType::Object) {
+            if schema_object.has_type(oxc_schemars::schema::InstanceType::Object) {
                 let validation = schema_object.object();
                 #(#v)*
             }
@@ -501,7 +501,7 @@ fn wrap_string_validation(v: Vec<TokenStream>) -> Option<TokenStream> {
         None
     } else {
         Some(quote! {
-            if schema_object.has_type(schemars::schema::InstanceType::String) {
+            if schema_object.has_type(oxc_schemars::schema::InstanceType::String) {
                 let validation = schema_object.string();
                 #(#v)*
             }
